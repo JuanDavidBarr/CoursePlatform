@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # Base de datos PostgreSQL
+  db:
+    image: postgres:16-alpine
+    container_name: courseplatform_db
+    environment:
+      POSTGRES_USER: courseuser
+      POSTGRES_PASSWORD: coursepass123
+      POSTGRES_DB: courseplatform
+    ports:
+      - "5433:5432"  # Puerto 5433 en host para evitar conflictos
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - courseplatform_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U courseuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend API
+  api:
+    build:
+      context: ./src
+      dockerfile: CoursePlatform.API/Dockerfile
+    container_name: courseplatform_api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=courseplatform;Username=courseuser;Password=coursepass123
+      - Jwt__Key=SuperSecretKeyForJWT_MinLength32Ch
+      - Jwt__Issuer=CoursePlatformAPI
+      - Jwt__Audience=CoursePlatformClient
+      - Jwt__ExpireMinutes=60
+    ports:
+      - "5115:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - courseplatform_network
+    restart: unless-stopped
+
+  # Frontend
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: courseplatform_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    networks:
+      - courseplatform_network
+    restart: unless-stopped
+
+# Volumes para persistencia de datos
+volumes:
+  postgres_data:
+    driver: local
+
+# Red personalizada
+networks:
+  courseplatform_network:
+    driver: bridge

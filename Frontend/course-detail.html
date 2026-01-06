@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del Curso - Course Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 Course Platform</h1>
+            <div class="user-info">
+                <span id="userEmail">usuario@ejemplo.com</span>
+                <button id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Botón volver -->
+        <div style="margin-bottom: 20px;">
+            <button onclick="window.location.href='dashboard.html'" class="btn btn-secondary">
+                ← Volver al Dashboard
+            </button>
+        </div>
+
+        <!-- Información del Curso -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px;">
+                <div>
+                    <h2 id="courseTitle" style="color: #667eea; margin-bottom: 10px;">Cargando...</h2>
+                    <span id="courseStatus" class="badge"></span>
+                </div>
+                <button id="editCourseBtn" class="btn btn-secondary">Editar Curso</button>
+            </div>
+            
+            <div id="courseMeta" style="color: #718096; font-size: 14px;"></div>
+        </div>
+
+        <!-- Sección de Lecciones -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: #2d3748;">Lecciones</h3>
+                <button id="addLessonBtn" class="btn btn-primary">+ Agregar Lección</button>
+            </div>
+
+            <!-- Mensaje de carga -->
+            <div id="lessonsLoading" style="text-align: center; padding: 20px; color: #718096;">
+                Cargando lecciones...
+            </div>
+
+            <!-- Lista de lecciones -->
+            <div id="lessonsList"></div>
+
+            <!-- Mensaje cuando no hay lecciones -->
+            <div id="emptyLessons" style="display: none; text-align: center; padding: 40px; color: #718096;">
+                <p>No hay lecciones en este curso. ¡Agrega la primera!</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para crear/editar lección -->
+    <div id="lessonModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3 id="lessonModalTitle">Crear Lección</h3>
+            
+            <form id="lessonForm">
+                <div class="form-group">
+                    <label for="lessonTitle">Título de la Lección</label>
+                    <input type="text" id="lessonTitle" required maxlength="200" placeholder="Ej: Introducción a Variables">
+                </div>
+                
+                <div class="form-group">
+                    <label for="lessonOrder">Orden</label>
+                    <input type="number" id="lessonOrder" required min="1" placeholder="1">
+                    <small style="color: #718096;">El orden debe ser único dentro del curso</small>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" id="cancelLessonBtn" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para editar curso -->
+    <div id="editCourseModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Editar Curso</h3>
+            
+            <form id="editCourseForm">
+                <div class="form-group">
+                    <label for="editCourseTitle">Título del Curso</label>
+                    <input type="text" id="editCourseTitle" required maxlength="200">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editCourseStatus">Estado</label>
+                    <select id="editCourseStatus" required>
+                        <option value="0">Draft</option>
+                        <option value="1">Published</option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" id="cancelEditCourseBtn" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/course-detail.js"></script>
+</body>
+</html>

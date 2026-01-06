@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Course Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>📚 Course Platform</h1>
+            <div class="user-info">
+                <span id="userEmail">usuario@ejemplo.com</span>
+                <button id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Barra de acciones -->
+        <div class="actions-bar">
+            <button id="createCourseBtn" class="btn btn-primary">+ Crear Curso</button>
+            
+            <div class="filters">
+                <label for="statusFilter">Filtrar por estado:</label>
+                <select id="statusFilter">
+                    <option value="">Todos</option>
+                    <option value="0">Draft</option>
+                    <option value="1">Published</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Mensaje de carga -->
+        <div id="loadingMessage" style="text-align: center; padding: 20px;">
+            Cargando cursos...
+        </div>
+
+        <!-- Lista de cursos -->
+        <div id="coursesList" class="courses-grid"></div>
+
+        <!-- Mensaje cuando no hay cursos -->
+        <div id="emptyMessage" style="display: none; text-align: center; padding: 40px; color: #718096;">
+            <p>No hay cursos disponibles. ¡Crea tu primer curso!</p>
+        </div>
+    </main>
+
+    <!-- Modal para crear/editar curso -->
+    <div id="courseModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3 id="modalTitle">Crear Curso</h3>
+            
+            <form id="courseForm">
+                <div class="form-group">
+                    <label for="courseTitle">Título del Curso</label>
+                    <input type="text" id="courseTitle" required maxlength="200" placeholder="Ej: Introducción a JavaScript">
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseStatus">Estado</label>
+                    <select id="courseStatus" required>
+                        <option value="0">Draft</option>
+                        <option value="1">Published</option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
