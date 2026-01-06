@@ -1,0 +1,5 @@
+# No copiar archivos innecesarios
+node_modules
+*.md
+.git
+.gitignore

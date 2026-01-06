@@ -63,6 +63,97 @@ CoursePlatform/
 - A code editor (Visual Studio, VS Code, Rider, etc.)
 - Live Server extension for VS Code (or any static file server for the frontend)
 
+**OR** if using Docker:
+- [Docker](https://www.docker.com/get-started) (version 20.10 or higher)
+- [Docker Compose](https://docs.docker.com/compose/install/) (included with Docker Desktop)
+
+---
+
+## 🐳 Quick Start with Docker (Recommended)
+
+The easiest way to run the entire application is using Docker Compose. This will set up the database, backend, and frontend with a single command.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/JuanDavidBarr/CoursePlatform.git
+cd CoursePlatform
+```
+
+### 2. Run with Docker Compose
+
+```bash
+docker-compose up --build
+```
+
+That's it! The application will be ready in a few minutes.
+
+### 3. Access the Application
+
+- **Frontend:** http://localhost:8080
+- **Backend API (Swagger):** http://localhost:5115/swagger
+- **Database:** localhost:5433 (PostgreSQL)
+
+### 4. What Docker Compose Does
+
+- ✅ Creates a PostgreSQL database container
+- ✅ Builds and runs the .NET API
+- ✅ Applies database migrations automatically
+- ✅ Builds and serves the frontend with Nginx
+- ✅ Connects all services in a private network
+- ✅ Persists database data in Docker volumes
+
+### Docker Commands
+
+```bash
+# Start all services
+docker-compose up
+
+# Start in detached mode (background)
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# View logs of a specific service
+docker-compose logs -f backend
+
+# Stop all services
+docker-compose down
+
+# Stop and remove database data
+docker-compose down -v
+
+# Rebuild after code changes
+docker-compose up --build
+
+# View running containers
+docker ps
+```
+
+### Docker Architecture
+
+The application consists of 3 Docker services:
+
+1. **database** (PostgreSQL 15)
+   - Port: 5433 → 5432
+   - Volume: postgres_data (persists data)
+   - Health check to ensure readiness
+
+2. **backend** (ASP.NET Core API)
+   - Port: 5115 → 8080
+   - Auto-applies migrations on startup
+   - Depends on database health
+
+3. **frontend** (Nginx)
+   - Port: 8080 → 80
+   - Serves static HTML/CSS/JS files
+   - Depends on backend
+
+---
+
+## 💻 Manual Setup (Without Docker)
+
 ### 1. Clone the Repository
 
 ```bash

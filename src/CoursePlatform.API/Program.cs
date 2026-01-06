@@ -113,6 +113,22 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// *** APLICAR MIGRACIONES AUTOMÁTICAMENTE ***
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<ApplicationDbContext>();
+        context.Database.Migrate(); // Aplica migraciones pendientes
+        Console.WriteLine("✅ Migraciones aplicadas correctamente");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"❌ Error al aplicar migraciones: {ex.Message}");
+    }
+}
+
 // 8. Configurar el pipeline HTTP
 if (app.Environment.IsDevelopment())
 {
