@@ -1,8 +1,6 @@
 // Configuración de la API
 const API_CONFIG = {
-    BASE_URL: window.location.hostname === 'localhost' 
-        ? 'http://localhost:5115/api'  // Desarrollo local
-        : 'http://localhost:5115/api',
+    BASE_URL: 'http://localhost:5115/api',
     ENDPOINTS: {
         // Auth
         LOGIN: '/Auth/login',
